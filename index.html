@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>NameHunter — Discord Username Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NameHunter home">
+        <span class="brand-mark">N</span>
+        <span>namehunter<span class="brand-dot">.</span></span>
+      </a>
+      <span class="tag">DISCORD USERNAME GENERATOR</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">FIND A SHORT NAME</p>
+      <h1>Hunt down your<br><span>3-letter username.</span></h1>
+      <p class="subheading">Generate combinations, narrow them down, and save the ones you like.</p>
+    </section>
+
+    <section class="panel controls" aria-labelledby="settings-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / CONFIGURE</p>
+          <h2 id="settings-title">Generation settings</h2>
+        </div>
+        <span class="live-pill"><span></span> LOCAL GENERATOR</span>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Username length</span>
+          <select id="length">
+            <option value="2">2 characters</option>
+            <option value="3" selected>3 characters</option>
+            <option value="4">4 characters</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Allowed characters</span>
+          <select id="charset">
+            <option value="letters" selected>Letters (a–z)</option>
+            <option value="lettersnumbers">Letters + numbers (a–z, 0–9)</option>
+            <option value="numbers">Numbers (0–9)</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field starts-field">
+        <span>First character(s)</span>
+        <input id="starts" type="text" maxlength="36" placeholder="Example: hkt or xyz" value="hkt" autocomplete="off" spellcheck="false">
+        <small>Enter one or more starting characters. Leave empty to use every character.</small>
+      </label>
+
+      <div class="actions">
+        <button id="generate" class="button primary">Generate usernames <span>↗</span></button>
+        <button id="reset" class="button secondary">Reset</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-head">
+        <div>
+          <p class="eyebrow">02 / RESULTS</p>
+          <h2 id="results-title">Your combinations</h2>
+        </div>
+        <div class="count"><strong id="total">2,028</strong><span>generated</span></div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="Filter usernames..." autocomplete="off">
+        </label>
+        <button id="copy" class="button secondary small">Copy shown</button>
+        <button id="download" class="button secondary small">Download .txt</button>
+      </div>
+
+      <div class="list-meta">
+        <span id="shown">Showing 2,028 usernames</span>
+        <span id="copied" aria-live="polite"></span>
+      </div>
+      <div id="username-list" class="username-list" aria-live="polite"></div>
+      <p class="note">Availability is not checked by this page. Use Discord's own username settings to verify a name. This static site does not ask for your Discord password or account token.</p>
+    </section>
+
+    <footer>
+      <span>NAMEHUNTER</span>
+      <span>Static site · GitHub Pages ready</span>
+    </footer>
+  </main>
+</body>
+</html>
